@@ -89,11 +89,9 @@ function drawRibbonsCanvas(ribbons) {
     if (r.role === 'face') { drawDiscFace(r); continue; }
     if (r.role === 'hole') { noStroke(); fill(BG[0], BG[1], BG[2]); drawShape(r); continue; }
     if (r.role === 'ring') { noFill(); strokeWeight(1); stroke(`hsla(0,0%,100%,${RING_ALPHA})`); drawShape(r); continue; }
-    const base = CLUSTER_HUES[r.cluster] ?? 0;
-    const hue = (base + r.id * 2.3 + frameCount * 0.25) % 360;
     noFill();
     strokeWeight(1.4);
-    stroke(`hsla(${hue},90%,65%,0.55)`);
+    stroke(255, 255, 255, 170);
     drawShape(r);
   }
 

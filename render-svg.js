@@ -33,11 +33,9 @@ function ribbonsToSVG(ribbons, width, height) {
     });
   }
 
-  const flowPaths = flow.map(r => {
-    const base = CLUSTER_HUES[r.cluster] ?? 0;
-    const hue = ((base + r.id * 2.3 + frameCount * 0.25) % 360).toFixed(2);
-    return `      <path d="${pathD(r.points, r.closed)}" fill="none" stroke="hsla(${hue},90%,65%,0.55)" stroke-width="1.4"/>`;
-  }).join('\n');
+  const flowPaths = flow.map(r =>
+    `      <path d="${pathD(r.points, r.closed)}" fill="none" stroke="rgba(255,255,255,0.67)" stroke-width="1.4"/>`
+  ).join('\n');
 
   const discFace = (face && faceData) ? `    <g clip-path="url(#disc-face-clip)">
       <path d="${pathD(face.points, true)}" fill="${rgbStr(DISC_BG)}"/>
