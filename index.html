@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Culture Code — Hyperpop (prototype)</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0a0612;
+      color: #eee;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      box-shadow: 0 0 80px rgba(255, 60, 200, 0.18);
+    }
+    .hint {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      font-size: 12px;
+      opacity: 0.55;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="hint">press [s] to export current frame as SVG</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="system.js"></script>
+  <script src="render-canvas.js"></script>
+  <script src="render-svg.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
